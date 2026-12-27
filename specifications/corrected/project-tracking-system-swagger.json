@@ -1,0 +1,2552 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "description": "Manage and track commits transactions by Employees and their Managers on a specific project.\n- Employees can be assigned to projects created and managed by their managers, can add a new commits to a specific project so manager can track its progression\n- Managers can create, edit & delete projects, also assign them to their employees and track them efficiently & easily\n- Admin manages all Employees as well as their credentials & departments\nFor more, you can check more on our GitHub repositories : \n- Selim Horri : https://github.com/SelimHorri?tab=repositories \n- Imen Toukebri : https://github.com/imen1012?tab=repositories \n- Bader Idoudi : https://github.com/Bader1996?tab=repositories \n",
+    "version": "1.0",
+    "title": "Project-Tracker-System",
+    "contact": {
+      "name": "Selim Horri, Imen Touk, Badr Idoudi",
+      "url": "https://github.com/SelimHorri/Project-Tracking-System",
+      "email": "springabcxyz@gmail.com"
+    },
+    "license": {
+      "name": "Apache Licence version 2.0",
+      "url": "https://apache.org/license.html"
+    }
+  },
+  "host": "localhost:8080",
+  "basePath": "/",
+  "schemes": [
+    "http"
+  ],
+  "tags": [
+    {
+      "name": "assignment-resource",
+      "description": "Assignment Resource"
+    },
+    {
+      "name": "authentication-resource",
+      "description": "Authentication Resource"
+    },
+    {
+      "name": "credential-resource",
+      "description": "Credential Resource"
+    },
+    {
+      "name": "department-resource",
+      "description": "Department Resource"
+    },
+    {
+      "name": "employee-resource",
+      "description": "Employee Resource"
+    },
+    {
+      "name": "location-resource",
+      "description": "Location Resource"
+    },
+    {
+      "name": "project-resource",
+      "description": "Project Resource"
+    }
+  ],
+  "paths": {
+    "/app/api/assignments": {
+      "get": {
+        "tags": [
+          "assignment-resource"
+        ],
+        "summary": "findAll",
+        "operationId": "findAllUsingGET",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/DtoCollection_Assignment"
+            }
+          }
+        },
+        "deprecated": false
+      },
+      "post": {
+        "tags": [
+          "assignment-resource"
+        ],
+        "summary": "save",
+        "operationId": "saveUsingPOST",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "assignment",
+            "description": "assignment",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Assignment"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/Assignment"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "deprecated": false
+      },
+      "put": {
+        "tags": [
+          "assignment-resource"
+        ],
+        "summary": "update",
+        "operationId": "updateUsingPUT",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "assignment",
+            "description": "assignment",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Assignment"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/Assignment"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/app/api/assignments/data/project-commit/{employeeId}/{projectId}": {
+      "get": {
+        "tags": [
+          "assignment-resource"
+        ],
+        "summary": "findByEmployeeIdAndProjectId",
+        "operationId": "findByEmployeeIdAndProjectIdUsingGET",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "employeeId",
+            "in": "path",
+            "description": "employeeId",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "projectId",
+            "in": "path",
+            "description": "projectId",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/DtoCollection_ProjectCommit"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/app/api/assignments/data/project-commit/{employeeId}/{projectId}/{commitDate}": {
+      "get": {
+        "tags": [
+          "assignment-resource"
+        ],
+        "summary": "findByEmployeeIdAndProjectIdAndCommitDate",
+        "operationId": "findByEmployeeIdAndProjectIdAndCommitDateUsingGET",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "commitDate",
+            "in": "path",
+            "description": "commitDate",
+            "required": true,
+            "type": "string",
+            "pattern": "^(0[1-9]|[12][0-9]|3[01])-(0[1-9]|1[0-2])-[12][0-9]{3}([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]$"
+          },
+          {
+            "name": "employeeId",
+            "in": "path",
+            "description": "employeeId",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "projectId",
+            "in": "path",
+            "description": "projectId",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/ProjectCommit"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/app/api/assignments/data/project-commit/{projectId}": {
+      "get": {
+        "tags": [
+          "assignment-resource"
+        ],
+        "summary": "findByProjectId",
+        "operationId": "findByProjectIdUsingGET",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "projectId",
+            "in": "path",
+            "description": "projectId",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/DtoCollection_ProjectCommit"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/app/api/assignments/delete/{employeeId}/{projectId}/{commitDate}": {
+      "delete": {
+        "tags": [
+          "assignment-resource"
+        ],
+        "summary": "deleteById",
+        "operationId": "deleteByIdUsingDELETE",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "commitDate",
+            "in": "path",
+            "description": "commitDate",
+            "required": true,
+            "type": "string",
+            "pattern": "^(0[1-9]|[12][0-9]|3[01])-(0[1-9]|1[0-2])-[12][0-9]{3}([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]$"
+          },
+          {
+            "name": "employeeId",
+            "in": "path",
+            "description": "employeeId",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "projectId",
+            "in": "path",
+            "description": "projectId",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/app/api/assignments/save": {
+      "post": {
+        "tags": [
+          "assignment-resource"
+        ],
+        "summary": "save",
+        "operationId": "saveUsingPOST_1",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "assignment",
+            "description": "assignment",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Assignment"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/Assignment"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/app/api/assignments/update": {
+      "put": {
+        "tags": [
+          "assignment-resource"
+        ],
+        "summary": "update",
+        "operationId": "updateUsingPUT_1",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "assignment",
+            "description": "assignment",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Assignment"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/Assignment"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/app/api/assignments/{employeeId}/{projectId}": {
+      "get": {
+        "tags": [
+          "assignment-resource"
+        ],
+        "summary": "findAllByEmployeeIdAndManagerId",
+        "operationId": "findAllByEmployeeIdAndManagerIdUsingGET",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "employeeId",
+            "in": "path",
+            "description": "employeeId",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "projectId",
+            "in": "path",
+            "description": "projectId",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/DtoCollection_Assignment"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/app/api/assignments/{employeeId}/{projectId}/{commitDate}": {
+      "get": {
+        "tags": [
+          "assignment-resource"
+        ],
+        "summary": "findById",
+        "operationId": "findByIdUsingGET",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "commitDate",
+            "in": "path",
+            "description": "commitDate",
+            "required": true,
+            "type": "string",
+            "pattern": "^(0[1-9]|[12][0-9]|3[01])-(0[1-9]|1[0-2])-[12][0-9]{3}([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]$"
+          },
+          {
+            "name": "employeeId",
+            "in": "path",
+            "description": "employeeId",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "projectId",
+            "in": "path",
+            "description": "projectId",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/Assignment"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "deprecated": false
+      },
+      "delete": {
+        "tags": [
+          "assignment-resource"
+        ],
+        "summary": "deleteById",
+        "operationId": "deleteByIdUsingDELETE_1",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "commitDate",
+            "in": "path",
+            "description": "commitDate",
+            "required": true,
+            "type": "string",
+            "pattern": "^(0[1-9]|[12][0-9]|3[01])-(0[1-9]|1[0-2])-[12][0-9]{3}([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]$"
+          },
+          {
+            "name": "employeeId",
+            "in": "path",
+            "description": "employeeId",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "projectId",
+            "in": "path",
+            "description": "projectId",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/app/api/authenticate": {
+      "post": {
+        "tags": [
+          "authentication-resource"
+        ],
+        "summary": "authenticate",
+        "operationId": "authenticateUsingPOST",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "authenticationRequest",
+            "description": "authenticationRequest",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/AuthenticationRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/AuthenticationResponse"
+            }
+          },
+          "302": {
+            "description": "Found"
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/app/api/credentials": {
+      "get": {
+        "tags": [
+          "credential-resource"
+        ],
+        "summary": "findAll",
+        "operationId": "findAllUsingGET_2",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/DtoCollection_Credential"
+            }
+          }
+        },
+        "deprecated": false
+      },
+      "post": {
+        "tags": [
+          "credential-resource"
+        ],
+        "summary": "save",
+        "operationId": "saveUsingPOST_2",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "credential",
+            "description": "credential",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Credential"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/Credential"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "deprecated": false
+      },
+      "put": {
+        "tags": [
+          "credential-resource"
+        ],
+        "summary": "update",
+        "operationId": "updateUsingPUT_2",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "credential",
+            "description": "credential",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Credential"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/Credential"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "deprecated": false
+      },
+      "delete": {
+        "tags": [
+          "credential-resource"
+        ],
+        "summary": "deleteById",
+        "operationId": "deleteByIdUsingDELETE_2",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "credentialId",
+            "in": "query",
+            "description": "credentialId",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/app/api/credentials/delete": {
+      "delete": {
+        "tags": [
+          "credential-resource"
+        ],
+        "summary": "deleteById",
+        "operationId": "deleteByIdUsingDELETE_3",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "credentialId",
+            "in": "query",
+            "description": "credentialId",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/app/api/credentials/save": {
+      "post": {
+        "tags": [
+          "credential-resource"
+        ],
+        "summary": "save",
+        "operationId": "saveUsingPOST_3",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "credential",
+            "description": "credential",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Credential"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/Credential"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/app/api/credentials/update": {
+      "put": {
+        "tags": [
+          "credential-resource"
+        ],
+        "summary": "update",
+        "operationId": "updateUsingPUT_3",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "credential",
+            "description": "credential",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Credential"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/Credential"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/app/api/credentials/username/{username}": {
+      "get": {
+        "tags": [
+          "credential-resource"
+        ],
+        "summary": "findByUsername",
+        "operationId": "findByUsernameUsingGET",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "username",
+            "in": "path",
+            "description": "username",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/Credential"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "deprecated": false
+      },
+      "delete": {
+        "tags": [
+          "credential-resource"
+        ],
+        "summary": "deleteByUsername",
+        "operationId": "deleteByUsernameUsingDELETE",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "username",
+            "in": "path",
+            "description": "username",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/app/api/credentials/{id}": {
+      "get": {
+        "tags": [
+          "credential-resource"
+        ],
+        "summary": "findById",
+        "operationId": "findByIdUsingGET_1",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "id",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/Credential"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/app/api/departments": {
+      "get": {
+        "tags": [
+          "department-resource"
+        ],
+        "summary": "findAll",
+        "operationId": "findAllUsingGET_4",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/DtoCollection_Department"
+            }
+          }
+        },
+        "deprecated": false
+      },
+      "post": {
+        "tags": [
+          "department-resource"
+        ],
+        "summary": "save",
+        "operationId": "saveUsingPOST_4",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "department",
+            "description": "department",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Department"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/Department"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "deprecated": false
+      },
+      "put": {
+        "tags": [
+          "department-resource"
+        ],
+        "summary": "update",
+        "operationId": "updateUsingPUT_4",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "department",
+            "description": "department",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Department"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/Department"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "deprecated": false
+      },
+      "delete": {
+        "tags": [
+          "department-resource"
+        ],
+        "summary": "deleteById",
+        "operationId": "deleteByIdUsingDELETE_4",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "departmentId",
+            "in": "query",
+            "description": "departmentId",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/app/api/departments/delete": {
+      "delete": {
+        "tags": [
+          "department-resource"
+        ],
+        "summary": "deleteById",
+        "operationId": "deleteByIdUsingDELETE_5",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "departmentId",
+            "in": "query",
+            "description": "departmentId",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/app/api/departments/save": {
+      "post": {
+        "tags": [
+          "department-resource"
+        ],
+        "summary": "save",
+        "operationId": "saveUsingPOST_5",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "department",
+            "description": "department",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Department"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/Department"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/app/api/departments/update": {
+      "put": {
+        "tags": [
+          "department-resource"
+        ],
+        "summary": "update",
+        "operationId": "updateUsingPUT_5",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "department",
+            "description": "department",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Department"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/Department"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/app/api/departments/{id}": {
+      "get": {
+        "tags": [
+          "department-resource"
+        ],
+        "summary": "findById",
+        "operationId": "findByIdUsingGET_2",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "id",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/Department"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/app/api/employees": {
+      "get": {
+        "tags": [
+          "employee-resource"
+        ],
+        "summary": "findAll",
+        "operationId": "findAllUsingGET_6",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/DtoCollection_Employee"
+            }
+          }
+        },
+        "deprecated": false
+      },
+      "post": {
+        "tags": [
+          "employee-resource"
+        ],
+        "summary": "save",
+        "operationId": "saveUsingPOST_6",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "employee",
+            "description": "employee",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Employee"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/Employee"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "deprecated": false
+      },
+      "put": {
+        "tags": [
+          "employee-resource"
+        ],
+        "summary": "update",
+        "operationId": "updateUsingPUT_6",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "employee",
+            "description": "employee",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Employee"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/Employee"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "deprecated": false
+      },
+      "delete": {
+        "tags": [
+          "employee-resource"
+        ],
+        "summary": "deleteById",
+        "operationId": "deleteByIdUsingDELETE_6",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "employeeId",
+            "in": "query",
+            "description": "employeeId",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/app/api/employees/data/department/{departmentId}": {
+      "get": {
+        "tags": [
+          "employee-resource"
+        ],
+        "summary": "findByDepartmentId",
+        "operationId": "findByDepartmentIdUsingGET",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "departmentId",
+            "in": "path",
+            "description": "departmentId",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/DtoCollection_Employee"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/app/api/employees/data/employee-project-data/{employeeId}": {
+      "get": {
+        "tags": [
+          "employee-resource"
+        ],
+        "summary": "findByEmployeeProjectDataEmployeeId",
+        "operationId": "findByEmployeeProjectDataEmployeeIdUsingGET",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "employeeId",
+            "in": "path",
+            "description": "employeeId",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/DtoCollection_EmployeeProjectData"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/app/api/employees/data/manager-project-data/{employeeId}": {
+      "get": {
+        "tags": [
+          "employee-resource"
+        ],
+        "summary": "findManagerProjectDataByEmployeeId",
+        "operationId": "findManagerProjectDataByEmployeeIdUsingGET",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "employeeId",
+            "in": "path",
+            "description": "employeeId",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/DtoCollection_ManagerProjectData"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/app/api/employees/delete": {
+      "delete": {
+        "tags": [
+          "employee-resource"
+        ],
+        "summary": "deleteById",
+        "operationId": "deleteByIdUsingDELETE_7",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "employeeId",
+            "in": "query",
+            "description": "employeeId",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/app/api/employees/save": {
+      "post": {
+        "tags": [
+          "employee-resource"
+        ],
+        "summary": "save",
+        "operationId": "saveUsingPOST_7",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "employee",
+            "description": "employee",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Employee"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/Employee"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/app/api/employees/update": {
+      "put": {
+        "tags": [
+          "employee-resource"
+        ],
+        "summary": "update",
+        "operationId": "updateUsingPUT_7",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "employee",
+            "description": "employee",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Employee"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/Employee"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/app/api/employees/username/{username}": {
+      "get": {
+        "tags": [
+          "employee-resource"
+        ],
+        "summary": "findByUsername",
+        "operationId": "findByUsernameUsingGET_1",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "username",
+            "in": "path",
+            "description": "username",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/Employee"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "deprecated": false
+      },
+      "delete": {
+        "tags": [
+          "employee-resource"
+        ],
+        "summary": "deleteByUsername",
+        "operationId": "deleteByUsernameUsingDELETE_1",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "username",
+            "in": "path",
+            "description": "username",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/app/api/employees/{id}": {
+      "get": {
+        "tags": [
+          "employee-resource"
+        ],
+        "summary": "findById",
+        "operationId": "findByIdUsingGET_3",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "id",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/Employee"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/app/api/locations": {
+      "get": {
+        "tags": [
+          "location-resource"
+        ],
+        "summary": "findAll",
+        "operationId": "findAllUsingGET_8",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/DtoCollection_Location"
+            }
+          }
+        },
+        "deprecated": false
+      },
+      "post": {
+        "tags": [
+          "location-resource"
+        ],
+        "summary": "save",
+        "operationId": "saveUsingPOST_8",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "location",
+            "description": "location",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Location"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/Location"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "deprecated": false
+      },
+      "put": {
+        "tags": [
+          "location-resource"
+        ],
+        "summary": "update",
+        "operationId": "updateUsingPUT_8",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "location",
+            "description": "location",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Location"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/Location"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "deprecated": false
+      },
+      "delete": {
+        "tags": [
+          "location-resource"
+        ],
+        "summary": "deleteById",
+        "operationId": "deleteByIdUsingDELETE_8",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "locationId",
+            "in": "query",
+            "description": "locationId",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/app/api/locations/delete": {
+      "delete": {
+        "tags": [
+          "location-resource"
+        ],
+        "summary": "deleteById",
+        "operationId": "deleteByIdUsingDELETE_9",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "locationId",
+            "in": "query",
+            "description": "locationId",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/app/api/locations/save": {
+      "post": {
+        "tags": [
+          "location-resource"
+        ],
+        "summary": "save",
+        "operationId": "saveUsingPOST_9",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "location",
+            "description": "location",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Location"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/Location"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/app/api/locations/update": {
+      "put": {
+        "tags": [
+          "location-resource"
+        ],
+        "summary": "update",
+        "operationId": "updateUsingPUT_9",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "location",
+            "description": "location",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Location"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/Location"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/app/api/locations/{id}": {
+      "get": {
+        "tags": [
+          "location-resource"
+        ],
+        "summary": "findById",
+        "operationId": "findByIdUsingGET_4",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "id",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/Location"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/app/api/projects": {
+      "get": {
+        "tags": [
+          "project-resource"
+        ],
+        "summary": "findAll",
+        "operationId": "findAllUsingGET_10",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/DtoCollection_Project"
+            }
+          }
+        },
+        "deprecated": false
+      },
+      "post": {
+        "tags": [
+          "project-resource"
+        ],
+        "summary": "save",
+        "operationId": "saveUsingPOST_10",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "project",
+            "description": "project",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Project"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/Project"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "deprecated": false
+      },
+      "put": {
+        "tags": [
+          "project-resource"
+        ],
+        "summary": "update",
+        "operationId": "updateUsingPUT_10",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "project",
+            "description": "project",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Project"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/Project"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "deprecated": false
+      },
+      "delete": {
+        "tags": [
+          "project-resource"
+        ],
+        "summary": "deleteById",
+        "operationId": "deleteByIdUsingDELETE_10",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "projectId",
+            "in": "query",
+            "description": "projectId",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/app/api/projects/delete": {
+      "delete": {
+        "tags": [
+          "project-resource"
+        ],
+        "summary": "deleteById",
+        "operationId": "deleteByIdUsingDELETE_11",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "projectId",
+            "in": "query",
+            "description": "projectId",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/app/api/projects/save": {
+      "post": {
+        "tags": [
+          "project-resource"
+        ],
+        "summary": "save",
+        "operationId": "saveUsingPOST_11",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "project",
+            "description": "project",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Project"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/Project"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/app/api/projects/update": {
+      "put": {
+        "tags": [
+          "project-resource"
+        ],
+        "summary": "update",
+        "operationId": "updateUsingPUT_11",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "project",
+            "description": "project",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Project"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/Project"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/app/api/projects/{id}": {
+      "get": {
+        "tags": [
+          "project-resource"
+        ],
+        "summary": "findById",
+        "operationId": "findByIdUsingGET_5",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "id",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/Project"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "deprecated": false
+      }
+    }
+  },
+  "definitions": {
+    "Assignment": {
+      "type": "object",
+      "required": [
+        "employeeId",
+        "projectId"
+      ],
+      "properties": {
+        "commitDate": {
+          "type": "string",
+          "example": "dd-MM-yyyyHH:mm:ss",
+          "pattern": "^(0[1-9]|[12][0-9]|3[01])-(0[1-9]|1[0-2])-[12][0-9]{3}([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]$",
+          "x-nullable": true
+        },
+        "commitEmpDesc": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "commitMgrDesc": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "employee": {
+          "$ref": "#/definitions/Employee"
+        },
+        "employeeId": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "project": {
+          "$ref": "#/definitions/Project"
+        },
+        "projectId": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "title": "Assignment"
+    },
+    "AuthenticationRequest": {
+      "type": "object",
+      "required": [
+        "username",
+        "password"
+      ],
+      "properties": {
+        "password": {
+          "type": "string"
+        },
+        "username": {
+          "type": "string"
+        }
+      },
+      "title": "AuthenticationRequest"
+    },
+    "AuthenticationResponse": {
+      "type": "object",
+      "properties": {
+        "isEligible": {
+          "type": "boolean"
+        },
+        "username": {
+          "type": "string"
+        }
+      },
+      "title": "AuthenticationResponse"
+    },
+    "Credential": {
+      "type": "object",
+      "required": [
+        "username",
+        "password",
+        "enabled",
+        "role"
+      ],
+      "properties": {
+        "credentialId": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "password": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "role": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "username": {
+          "type": "string",
+          "x-nullable": true
+        }
+      },
+      "title": "Credential"
+    },
+    "Department": {
+      "type": "object",
+      "required": [
+        "departmentName",
+        "location"
+      ],
+      "properties": {
+        "departmentId": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "departmentName": {
+          "type": "string"
+        },
+        "location": {
+          "$ref": "#/definitions/Location"
+        }
+      },
+      "title": "Department"
+    },
+    "DtoCollection_Assignment": {
+      "type": "object",
+      "properties": {
+        "collection": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Assignment"
+          }
+        }
+      },
+      "title": "DtoCollection_Assignment"
+    },
+    "DtoCollection_Credential": {
+      "type": "object",
+      "properties": {
+        "collection": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Credential"
+          }
+        }
+      },
+      "title": "DtoCollection_Credential"
+    },
+    "DtoCollection_Department": {
+      "type": "object",
+      "properties": {
+        "collection": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Department"
+          }
+        }
+      },
+      "title": "DtoCollection_Department"
+    },
+    "DtoCollection_EmployeeProjectData": {
+      "type": "object",
+      "properties": {
+        "collection": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/EmployeeProjectData"
+          }
+        }
+      },
+      "title": "DtoCollection_EmployeeProjectData"
+    },
+    "DtoCollection_Employee": {
+      "type": "object",
+      "properties": {
+        "collection": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Employee"
+          }
+        }
+      },
+      "title": "DtoCollection_Employee"
+    },
+    "DtoCollection_Location": {
+      "type": "object",
+      "properties": {
+        "collection": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Location"
+          }
+        }
+      },
+      "title": "DtoCollection_Location"
+    },
+    "DtoCollection_ManagerProjectData": {
+      "type": "object",
+      "properties": {
+        "collection": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ManagerProjectData"
+          }
+        }
+      },
+      "title": "DtoCollection_ManagerProjectData"
+    },
+    "DtoCollection_ProjectCommit": {
+      "type": "object",
+      "properties": {
+        "collection": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ProjectCommit"
+          }
+        }
+      },
+      "title": "DtoCollection_ProjectCommit"
+    },
+    "DtoCollection_Project": {
+      "type": "object",
+      "properties": {
+        "collection": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Project"
+          }
+        }
+      },
+      "title": "DtoCollection_Project"
+    },
+    "Employee": {
+      "type": "object",
+      "required": [
+        "firstName",
+        "lastName",
+        "email",
+        "phone",
+        "job",
+        "salary"
+      ],
+      "properties": {
+        "credential": {
+          "$ref": "#/definitions/Credential"
+        },
+        "department": {
+          "$ref": "#/definitions/Department"
+        },
+        "email": {
+          "type": "string"
+        },
+        "employeeId": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "firstName": {
+          "type": "string"
+        },
+        "hiredate": {
+          "type": "string",
+          "example": "dd-MM-yyyy",
+          "pattern": "^(0[1-9]|[12][0-9]|3[01])-(0[1-9]|1[0-2])-[12][0-9]{3}$",
+          "x-nullable": true
+        },
+        "job": {
+          "type": "string"
+        },
+        "lastName": {
+          "type": "string"
+        },
+        "manager": {
+          "$ref": "#/definitions/Employee"
+        },
+        "phone": {
+          "type": "string"
+        },
+        "salary": {
+          "type": "number",
+          "format": "double"
+        }
+      },
+      "title": "Employee"
+    },
+    "EmployeeProjectData": {
+      "type": "object",
+      "properties": {
+        "endDate": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "projectId": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "startDate": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "status": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "title": "EmployeeProjectData"
+    },
+    "Location": {
+      "type": "object",
+      "required": [
+        "adr",
+        "city",
+        "postalCode"
+      ],
+      "properties": {
+        "adr": {
+          "type": "string"
+        },
+        "city": {
+          "type": "string"
+        },
+        "locationId": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "postalCode": {
+          "type": "string"
+        }
+      },
+      "title": "Location"
+    },
+    "ManagerProjectData": {
+      "type": "object",
+      "properties": {
+        "endDate": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "projectId": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "startDate": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "status": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "title": "ManagerProjectData"
+    },
+    "Project": {
+      "type": "object",
+      "required": [
+        "title",
+        "status"
+      ],
+      "properties": {
+        "endDate": {
+          "type": "string",
+          "example": "dd-MM-yyyy",
+          "pattern": "^(0[1-9]|[12][0-9]|3[01])-(0[1-9]|1[0-2])-[12][0-9]{3}$",
+          "x-nullable": true
+        },
+        "projectId": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "startDate": {
+          "type": "string",
+          "example": "dd-MM-yyyy",
+          "pattern": "^(0[1-9]|[12][0-9]|3[01])-(0[1-9]|1[0-2])-[12][0-9]{3}$",
+          "x-nullable": true
+        },
+        "status": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "title": "Project"
+    },
+    "ProjectCommit": {
+      "type": "object",
+      "properties": {
+        "commitDate": {
+          "type": "string"
+        },
+        "commitEmpDesc": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "commitMgrDesc": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "employeeId": {
+          "type": "integer",
+          "format": "int32",
+          "x-nullable": true
+        },
+        "firstName": {
+          "type": "string"
+        },
+        "lastName": {
+          "type": "string"
+        },
+        "projectId": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "title": "ProjectCommit"
+    }
+  }
+}

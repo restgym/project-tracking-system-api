@@ -1,0 +1,29 @@
+# RESTgym API manifest
+manifest_version: 1
+
+id: project-tracking-system
+name: Project Tracking System
+version: "9.0"                    # commit 554030f
+description: Enterprise project tracker of the commits done by employees assigned to projects by their managers.
+domain: productivity
+# license:                        # not declared in the upstream repository
+repository: https://github.com/SelimHorri/project-tracking-system-backend-app
+technology:
+  language: java
+  framework: Spring Boot          # 2.4.7
+  database: H2
+
+original_specification:           # Swagger 2.0, served by the API at /v2/api-docs (springfox; its paths start with /app)
+  version: "2.0"
+  format: json
+  origin: generated
+  created_by: springfox 2.9.2
+  file: original/project-tracking-system-swagger.json
+  source: "runtime: /v2/api-docs"
+
+authentication: none
+
+# The errors are generic pages, without any detail of the exception: the page of the API, and those of Tomcat for 500 and 501
+# Threshold: above the highest similarity between two different failures, 0.73 (the two pages of Tomcat)
+server_errors:
+  similarity_threshold: 0.9
